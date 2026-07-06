@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بازی | ENGLISH TIME</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;700;900&display=swap');
+
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid rgba(255, 215, 0, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header .back-btn {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .header .back-btn:hover {
+            color: #ffd700;
+        }
+
+        .header .game-title {
+            font-size: 20px;
+            font-weight: 900;
+            background: linear-gradient(45deg, #ffd700, #ff6b00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header .game-stats {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 14px;
+        }
+
+        .header .game-stats span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .header .game-stats .gold {
+            color: #ffd700;
+        }
+
+        /* ===== MAIN CONTAINER ===== */
+        .container {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        /* ===== PROGRESS BAR ===== */
+        .progress-section {
+            margin-bottom: 30px;
+        }
+
+        .progress-section .info-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 8px;
+        }
+
+        .progress-section .info-row .current {
+            color: #ffd700;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar .fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ffd700, #ff6b00);
+            border-radius: 10px;
+            transition: width 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            width: 0%;
+        }
+
+        /* ===== GAME CARD ===== */
+        .game-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 30px;
+            padding: 40px 35px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            animation: slideUp 0.5s ease-out;
+            min-height: 400px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes slideUp {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .game-card::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.03) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        /* ===== QUESTION ===== */
+        .question-area {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .question-area .question-number {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.4);
+            margin-bottom: 10px;
+        }
+
+        .question-area .question-number .highlight {
+            color: #ffd700;
+            font-weight: 700;
+        }
+
+        .question-area .question-text {
+            font-size: 32px;
+            font-weight: 900;
+            color: #fff;
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+        .question-area .question-text .scrambled {
+            color: #ffd700;
+            letter-spacing: 8px;
+            font-size: 38px;
+        }
+
+        .question-area .hint {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .question-area .hint .meaning {
+            color: rgba(255, 215, 0, 0.6);
+        }
+
+        /* ===== TIMER ===== */
+        .timer-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .timer-ring {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 900;
+            color: #ffd700;
+            border: 3px solid rgba(255, 215, 0, 0.3);
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .timer-ring.warning {
+            border-color: #ff4444;
+            color: #ff4444;
+            animation: pulse 0.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .timer-ring .timer-label {
+            position: absolute;
+            bottom: -25px;
+            font-size: 10px;
+            color: rgba(255, 255, 255, 0.3);
+            font-weight: 400;
+        }
+
+        /* ===== OPTIONS ===== */
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .option-btn {
+            padding: 16px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            color: #fff;
+            font-size: 16px;
+            font-family: 'Vazirmatn', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option-btn:hover:not(.disabled) {
+            background: rgba(255, 215, 0, 0.1);
+            border-color: rgba(255, 215, 0, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .option-btn:active:not(.disabled) {
+            transform: scale(0.97);
+        }
+
+        .option-btn .option-letter {
+            display: inline-block;
+            width: 28px;
+            height: 28px;
+            line-height: 28px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 12px;
+            font-weight: 700;
+            margin-left: 10px;
+            text-align: center;
+        }
+
+        .option-btn.correct {
+            border-color: #00d4ff;
+            background: rgba(0, 212, 255, 0.15);
+            animation: correctPop 0.5s;
+        }
+
+        .option-btn.correct .option-letter {
+            background: #00d4ff;
+            color: #0a0a0a;
+        }
+
+        .option-btn.wrong {
+            border-color: #ff4444;
+            background: rgba(255, 68, 68, 0.15);
+            animation: shake 0.5s;
+        }
+
+        .option-btn.wrong .option-letter {
+            background: #ff4444;
+            color: #fff;
+        }
+
+        .option-btn.disabled {
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        .option-btn.show-correct {
+            border-color: #00d4ff;
+            background: rgba(0, 212, 255, 0.1);
+        }
+
+        @keyframes correctPop {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes shake {
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+            25% {
+                transform: translateX(-8px);
+            }
+            75% {
+                transform: translateX(8px);
+            }
+        }
+
+        /* ===== SENTENCE BUILDER ===== */
+        .sentence-builder {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin: 20px 0;
+            min-height: 60px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 15px;
+            border: 2px dashed rgba(255, 255, 255, 0.05);
+            position: relative;
+            z-index: 1;
+        }
+
+        .sentence-builder .word-token {
+            padding: 10px 20px;
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 10px;
+            color: #ffd700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 700;
+        }
+
+        .sentence-builder .word-token:hover {
+            background: rgba(255, 215, 0, 0.2);
+            transform: scale(1.05);
+        }
+
+        .sentence-builder .word-token.placed {
+            background: rgba(0, 212, 255, 0.1);
+            border-color: rgba(0, 212, 255, 0.2);
+            color: #00d4ff;
+        }
+
+        .sentence-builder .word-token.empty {
+            background: transparent;
+            border: 2px dashed rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.2);
+            cursor: default;
+            min-width: 60px;
+        }
+
+        .sentence-builder .word-token.empty:hover {
+            transform: none;
+        }
+
+        .word-pool {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin: 10px 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .word-pool .word-token {
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: #fff;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 700;
+        }
+
+        .word-pool .word-token:hover {
+            background: rgba(255, 215, 0, 0.1);
+            border-color: rgba(255, 215, 0, 0.2);
+            transform: scale(1.05);
+        }
+
+        .word-pool .word-token.used {
+            opacity: 0.3;
+            cursor: not-allowed;
+            transform: scale(0.9);
+        }
+
+        /* ===== ACTION BUTTONS ===== */
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            font-family: 'Vazirmatn', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .action-btn.primary {
+            background: linear-gradient(135deg, #ffd700, #f7971e);
+            color: #0a0a0a;
+        }
+
+        .action-btn.primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.2);
+        }
+
+        .action-btn.secondary {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .action-btn.secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .action-btn.gold {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            color: #ffd700;
+        }
+
+        .action-btn.gold:hover {
+            background: rgba(255, 215, 0, 0.2);
+        }
+
+        .action-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        /* ===== RESULT OVERLAY ===== */
+        .result-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s;
+        }
+
+        .result-overlay.show {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+            }
+            100% {
+                opacity: 1;
+            }
+        }
+
+        .result-box {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            padding: 50px 40px;
+            text-align: center;
+            max-width: 450px;
+            width: 90%;
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            0% {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .result-box .icon {
+            font-size: 60px;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .result-box .title {
+            font-size: 28px;
+            font-weight: 900;
+            margin-bottom: 8px;
+        }
+
+        .result-box .title.success {
+            color: #00d4ff;
+        }
+        .result-box .title.fail {
+            color: #ff4444;
+        }
+
+        .result-box .subtitle {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .result-box .stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 20px 0;
+        }
+
+        .result-box .stats .stat {
+            text-align: center;
+        }
+
+        .result-box .stats .stat .number {
+            font-size: 24px;
+            font-weight: 900;
+            color: #ffd700;
+        }
+
+        .result-box .stats .stat .label {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .result-box .btn-result {
+            padding: 14px 40px;
+            border: none;
+            border-radius: 15px;
+            font-size: 16px;
+            font-weight: 700;
+            font-family: 'Vazirmatn', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+
+        .result-box .btn-result.primary {
+            background: linear-gradient(135deg, #ffd700, #f7971e);
+            color: #0a0a0a;
+        }
+
+        .result-box .btn-result.primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.2);
+        }
+
+        .result-box .btn-result.secondary {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .header {
+                padding: 12px 15px;
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+
+            .header .game-title {
+                font-size: 16px;
+            }
+
+            .header .game-stats {
+                font-size: 12px;
+                gap: 12px;
+            }
+
+            .game-card {
+                padding: 25px 18px;
+            }
+
+            .question-area .question-text {
+                font-size: 24px;
+            }
+
+            .question-area .question-text .scrambled {
+                font-size: 28px;
+                letter-spacing: 5px;
+            }
+
+            .options-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .option-btn {
+                padding: 14px 16px;
+                font-size: 14px;
+            }
+
+            .sentence-builder .word-token,
+            .word-pool .word-token {
+                padding: 8px 14px;
+                font-size: 14px;
+            }
+
+            .result-box {
+                padding: 30px 20px;
+            }
+
+            .result-box .title {
+                font-size: 22px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header .game-stats {
+                font-size: 11px;
+                gap: 8px;
+                flex-wrap: wrap;
+            }
+
+            .question-area .question-text {
+                font-size: 20px;
+            }
+
+            .question-area .question-text .scrambled {
+                font-size: 24px;
+                letter-spacing: 3px;
+            }
+
+            .timer-ring {
+                width: 55px;
+                height: 55px;
+                font-size: 18px;
+            }
+
+            .action-buttons .action-btn {
+                padding: 10px 20px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+        <a href="index.html" class="back-btn">← بازگشت</a>
+        <span class="game-title" id="gameTitle">🎮 ترکیب حروف</span>
+        <div class="game-stats">
+            <span class="gold">🪙 <span id="goldDisplay">۰</span></span>
+            <span>⭐ <span id="scoreDisplay">۰</span></span>
+            <span>📊 <span id="levelDisplay">مرحله ۱</span></span>
+        </div>
+    </header>
+
+    <!-- ===== MAIN ===== -->
+    <div class="container">
+
+        <!-- Progress -->
+        <div class="progress-section">
+            <div class="info-row">
+                <span class="current" id="progressText">سوال ۱ از ۱۰</span>
+                <span id="progressPercent">۰%</span>
+            </div>
+            <div class="progress-bar">
+                <div class="fill" id="progressFill"></div>
+            </div>
+        </div>
+
+        <!-- Game Card -->
+        <div class="game-card" id="gameCard">
+
+            <!-- Timer -->
+            <div class="timer-container">
+                <div class="timer-ring" id="timerRing">
+                    <span id="timerDisplay">۳۰</span>
+                    <span class="timer-label">ثانیه</span>
+                </div>
+            </div>
+
+            <!-- Question Area -->
+            <div class="question-area" id="questionArea">
+                <!-- Dynamic Content -->
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons" id="actionButtons">
+                <button class="action-btn gold" onclick="useGoldHelp()">🆘 کمک (۵۰ طلا)</button>
+                <button class="action-btn gold" onclick="useGoldSkip()">⏭️ رد (۱۰۰ طلا)</button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ===== RESULT OVERLAY ===== -->
+    <div class="result-overlay" id="resultOverlay">
+        <div class="result-box">
+            <span class="icon" id="resultIcon">🎉</span>
+            <div class="title" id="resultTitle">تبریک!</div>
+            <div class="subtitle" id="resultSubtitle">مرحله رو با موفقیت گذروندی</div>
+            <div class="stats">
+                <div class="stat">
+                    <div class="number" id="resultScore">۰</div>
+                    <div class="label">امتیاز</div>
+                </div>
+                <div class="stat">
+                    <div class="number" id="resultGold">۰</div>
+                    <div class="label">طلا</div>
+                </div>
+            </div>
+            <button class="btn-result primary" onclick="nextLevel()">مرحله بعد →</button>
+            <button class="btn-result secondary" onclick="closeResult()" style="margin-top:8px;">بازگشت به منو</button>
+        </div>
+    </div>
+
+    <script>
+        // ===== GAME STATE =====
+        const gameState = {
+            type: localStorage.getItem('gameType') || 'scramble',
+            level: parseInt(localStorage.getItem('gameLevel')) || 1,
+            score: 0,
+            gold: 0,
+            questionIndex: 0,
+            totalQuestions: 10,
+            timer: 30,
+            timerInterval: null,
+            isAnswered: false,
+            currentQuestion: null,
+            words: [],
+            scorePerQuestion: 10,
+            goldPerQuestion: 2,
+            usedGoldHelp: false,
+            usedGoldSkip: false
+        };
+
+        // ===== SAMPLE DATA =====
+        const wordData = {
+            scramble: [
+                { english: 'cat', persian: 'گربه', scrambled: 'tac' },
+                { english: 'dog', persian: 'سگ', scrambled: 'ogd' },
+                { english: 'book', persian: 'کتاب', scrambled: 'kboo' },
+                { english: 'tree', persian: 'درخت', scrambled: 'eetr' },
+                { english: 'star', persian: 'ستاره', scrambled: 'rast' },
+                { english: 'moon', persian: 'ماه', scrambled: 'noom' },
+                { english: 'fish', persian: 'ماهی', scrambled: 'fihs' },
+                { english: 'bird', persian: 'پرنده', scrambled: 'rbdi' },
+                { english: 'rain', persian: 'باران', scrambled: 'nair' },
+                { english: 'sun', persian: 'خورشید', scrambled: 'uns' }
+            ],
+            spelling: [
+                { english: 'cat', persian: 'گربه', options: ['گربه', 'سگ', 'پرنده', 'ماهی'] },
+                { english: 'dog', persian: 'سگ', options: ['سگ', 'گربه', 'خرس', 'روباه'] },
+                { english: 'book', persian: 'کتاب', options: ['کتاب', 'دفتر', 'مداد', 'خودکار'] },
+                { english: 'tree', persian: 'درخت', options: ['درخت', 'گل', 'چمن', 'بوته'] },
+                { english: 'star', persian: 'ستاره', options: ['ستاره', 'ماه', 'خورشید', 'سیاره'] },
+                { english: 'moon', persian: 'ماه', options: ['ماه', 'ستاره', 'خورشید', 'ابر'] },
+                { english: 'fish', persian: 'ماهی', options: ['ماهی', 'نهنگ', 'دلفین', 'کوسه'] },
+                { english: 'bird', persian: 'پرنده', options: ['پرنده', 'پروانه', 'خفاش', 'عقاب'] },
+                { english: 'rain', persian: 'باران', options: ['باران', 'برف', 'باد', 'طوفان'] },
+                { english: 'sun', persian: 'خورشید', options: ['خورشید', 'ماه', 'ستاره', 'سیاره'] }
+            ],
+            sentence: [
+                { words: ['I', 'am', 'a', 'student'], correct: 'I am a student' },
+                { words: ['She', 'is', 'my', 'friend'], correct: 'She is my friend' },
+                { words: ['We', 'go', 'to', 'school'], correct: 'We go to school' },
+                { words: ['He', 'has', 'a', 'cat'], correct: 'He has a cat' },
+                { words: ['They', 'are', 'happy'], correct: 'They are happy' },
+                { words: ['I', 'like', 'books'], correct: 'I like books' },
+                { words: ['She', 'can', 'read'], correct: 'She can read' },
+                { words: ['We', 'are', 'friends'], correct: 'We are friends' },
+                { words: ['The', 'sky', 'is', 'blue'], correct: 'The sky is blue' },
+                { words: ['He', 'plays', 'football'], correct: 'He plays football' }
+            ]
+        };
+
+        // ===== LOAD USER =====
+        async function loadUser() {
+            const userId = localStorage.getItem('userId');
+            if (!userId) return;
+
+            try {
+                const response = await fetch('YOUR_JSON_BIN_URL/users');
+                const users = await response.json();
+                const user = users.find(u => u.id == userId);
+                if (user) {
+                    gameState.gold = user.gold || 0;
+                    document.getElementById('goldDisplay').textContent = gameState.gold;
+                }
+            } catch (error) {
+                console.error('Error loading user:', error);
+            }
+        }
+
+        // ===== UPDATE GOLD =====
+        async function updateGold() {
+            const userId = localStorage.getItem('userId');
+            if (!userId) return;
+
+            try {
+                const response = await fetch('YOUR_JSON_BIN_URL/users');
+                const users = await response.json();
+                const user = users.find(u => u.id == userId);
+                if (user) {
+                    user.gold = gameState.gold;
+                    await fetch('YOUR_JSON_BIN_URL/users/' + user.id, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(user)
+                    });
+                }
+            } catch (error) {
+                console.error('Error updating gold:', error);
+            }
+        }
+
+        // ===== GET QUESTIONS =====
+        function getQuestions() {
+            let data = [];
+            const type = gameState.type;
+
+            if (type === 'scramble') {
+                data = wordData.scramble.map(w => ({
+                    ...w,
+                    question: `حروف این کلمه رو مرتب کن:`,
+                    scrambled: w.scrambled
+                }));
+            } else if (type === 'spelling') {
+                data = wordData.spelling.map(w => ({
+                    ...w,
+                    question: `ترجمه "${w.english}" کدام است؟`
+                }));
+            } else if (type === 'sentence') {
+                data = wordData.sentence.map(w => ({
+                    ...w,
+                    question: 'کلمات رو به ترتیب درست بچین:'
+                }));
+            }
+
+            return data;
+        }
+
+        // ===== START GAME =====
+        function startGame() {
+            const allQuestions = getQuestions();
+            const start = (gameState.level - 1) * gameState.totalQuestions;
+            const end = start + gameState.totalQuestions;
+            gameState.words = allQuestions.slice(start % allQuestions.length, end % allQuestions.length || allQuestions
+            .length);
+
+            if (gameState.words.length === 0) {
+                gameState.words = allQuestions;
+            }
+
+            gameState.questionIndex = 0;
+            gameState.score = 0;
+            gameState.isAnswered = false;
+            gameState.usedGoldHelp = false;
+            gameState.usedGoldSkip = false;
+
+            document.getElementById('gameTitle').textContent = getGameTitle();
+            document.getElementById('scoreDisplay').textContent = '۰';
+            document.getElementById('levelDisplay').textContent = `مرحله ${gameState.level}`;
+
+            showQuestion();
+        }
+
+        // ===== GET GAME TITLE =====
+        function getGameTitle() {
+            const titles = {
+                scramble: '🔀 ترکیب حروف',
+                spelling: '✏️ املای صحیح',
+                sentence: '🧩 جمله‌سازی'
+            };
+            return titles[gameState.type] || '🎮 بازی';
+        }
+
+        // ===== SHOW QUESTION =====
+        function showQuestion() {
+            if (gameState.questionIndex >= gameState.words.length) {
+                endGame(true);
+                return;
+            }
+
+            const q = gameState.words[gameState.questionIndex];
+            gameState.currentQuestion = q;
+            gameState.isAnswered = false;
+            gameState.usedGoldHelp = false;
+            gameState.usedGoldSkip = false;
+
+            // Update progress
+            const current = gameState.questionIndex + 1;
+            const total = gameState.words.length;
+            const percent = (current / total) * 100;
+            document.getElementById('progressText').textContent = `سوال ${current} از ${total}`;
+            document.getElementById('progressPercent').textContent = Math.round(percent) + '%';
+            document.getElementById('progressFill').style.width = percent + '%';
+
+            // Start timer
+            startTimer();
+
+            // Render question
+            renderQuestion(q);
+
+            // Enable buttons
+            document.querySelectorAll('.action-btn').forEach(b => b.disabled = false);
+        }
+
+        // ===== RENDER QUESTION =====
+        function renderQuestion(q) {
+            const area = document.getElementById('questionArea');
+            const type = gameState.type;
+
+            let html = `
+                        <div class="question-number">
+                            سوال <span class="highlight">${gameState.questionIndex + 1}</span>
+                        </div>
+                    `;
+
+            if (type === 'scramble') {
+                html += `
+                            <div class="question-text">
+                                ${q.question}
+                                <div class="scrambled">${q.scrambled}</div>
+                            </div>
+                            <div class="hint">معنی: <span class="meaning">${q.persian}</span></div>
+                            <div style="margin-top:15px;">
+                                <input type="text" id="scrambleInput" 
+                                       placeholder="کلمه رو تایپ کن..." 
+                                       style="width:100%;padding:14px 20px;border-radius:15px;border:2px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.05);color:#fff;font-size:18px;text-align:center;font-family:'Vazirmatn',sans-serif;outline:none;"
+                                       onkeydown="if(event.key==='Enter') checkScramble()">
+                            </div>
+                            <button class="action-btn primary" onclick="checkScramble()" style="margin-top:15px;width:100%;">
+                                ✅ بررسی
+                            </button>
+                        `;
+            } else if (type === 'spelling') {
+                html += `
+                            <div class="question-text">${q.question}</div>
+                            <div class="hint">کلمه: <span class="meaning">${q.english}</span></div>
+                            <div class="options-grid" id="optionsGrid">
+                        `;
+                const letters = ['A', 'B', 'C', 'D'];
+                q.options.forEach((opt, i) => {
+                    html += `
+                                <button class="option-btn" onclick="checkSpelling(${i}, '${opt}')">
+                                    <span class="option-letter">${letters[i]}</span>
+                                    ${opt}
+                                </button>
+                            `;
+                });
+                html += `</div>`;
+            } else if (type === 'sentence') {
+                const shuffled = [...q.words].sort(() => Math.random() - 0.5);
+                html += `
+                            <div class="question-text">${q.question}</div>
+                            <div class="sentence-builder" id="sentenceBuilder">
+                                ${q.words.map(() => `<span class="word-token empty">___</span>`).join('')}
+                            </div>
+                            <div class="word-pool" id="wordPool">
+                                ${shuffled.map(w => `<span class="word-token" onclick="placeWord('${w}')">${w}</span>`).join('')}
+                            </div>
+                            <button class="action-btn primary" onclick="checkSentence()" style="margin-top:15px;width:100%;">
+                                ✅ بررسی جمله
+                            </button>
+                        `;
+            }
+
+            area.innerHTML = html;
+        }
+
+        // ===== TIMER =====
+        function startTimer() {
+            clearInterval(gameState.timerInterval);
+            gameState.timer = 30;
+            updateTimerDisplay();
+
+            gameState.timerInterval = setInterval(() => {
+                gameState.timer--;
+                updateTimerDisplay();
+
+                if (gameState.timer <= 5) {
+                    document.getElementById('timerRing').classList.add('warning');
+                }
+
+                if (gameState.timer <= 0) {
+                    clearInterval(gameState.timerInterval);
+                    handleTimeUp();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            document.getElementById('timerDisplay').textContent = gameState.timer;
+        }
+
+        function handleTimeUp() {
+            if (gameState.isAnswered) return;
+            gameState.isAnswered = true;
+
+            // Show correct answer
+            const q = gameState.currentQuestion;
+            if (gameState.type === 'spelling') {
+                const btns = document.querySelectorAll('.option-btn');
+                btns.forEach((btn, i) => {
+                    if (btn.textContent.includes(q.options[0])) {
+                        btn.classList.add('show-correct');
+                    }
+                    btn.classList.add('disabled');
+                });
+            }
+
+            // Disable actions
+            document.querySelectorAll('.action-btn').forEach(b => b.disabled = true);
+
+            // Auto proceed
+            setTimeout(() => {
+                gameState.questionIndex++;
+                showQuestion();
+            }, 1500);
+        }
+
+        // ===== CHECK SCRAMBLE =====
+        function checkScramble() {
+            if (gameState.isAnswered) return;
+            const input = document.getElementById('scrambleInput');
+            const answer = input.value.trim().toLowerCase();
+            const correct = gameState.currentQuestion.english.toLowerCase();
+
+            if (answer === correct) {
+                gameState.isAnswered = true;
+                clearInterval(gameState.timerInterval);
+                addScore();
+                input.style.borderColor = '#00d4ff';
+                showToast('✅ درست!', 'success');
+                setTimeout(() => {
+                    gameState.questionIndex++;
+                    showQuestion();
+                }, 1000);
+            } else {
+                input.style.borderColor = '#ff4444';
+                input.style.animation = 'shake 0.5s';
+                setTimeout(() => {
+                    input.style.borderColor = 'rgba(255,255,255,0.1)';
+                    input.style.animation = '';
+                }, 500);
+                showToast('❌ اشتباه! دوباره تلاش کن', 'error');
+            }
+        }
+
+        // ===== CHECK SPELLING =====
+        function checkSpelling(index, selected) {
+            if (gameState.isAnswered) return;
+            gameState.isAnswered = true;
+            clearInterval(gameState.timerInterval);
+
+            const btns = document.querySelectorAll('.option-btn');
+            btns.forEach(btn => btn.classList.add('disabled'));
+
+            const correct = gameState.currentQuestion.options[0];
+
+            if (selected === correct) {
+                btns[index].classList.add('correct');
+                addScore();
+                showToast('✅ درست!', 'success');
+            } else {
+                btns[index].classList.add('wrong');
+                btns.forEach((btn, i) => {
+                    if (gameState.currentQuestion.options[i] === correct) {
+                        btn.classList.add('show-correct');
+                    }
+                });
+                showToast('❌ اشتباه!', 'error');
+            }
+
+            setTimeout(() => {
+                gameState.questionIndex++;
+                showQuestion();
+            }, 1500);
+        }
+
+        // ===== SENTENCE BUILDER =====
+        let sentenceSlots = [];
+
+        function placeWord(word) {
+            if (gameState.isAnswered) return;
+            const pool = document.querySelectorAll('.word-pool .word-token');
+            const slotIndex = sentenceSlots.indexOf(null);
+
+            if (slotIndex === -1) return;
+
+            // Find and remove from pool
+            let found = false;
+            pool.forEach(el => {
+                if (el.textContent === word && !el.classList.contains('used')) {
+                    el.classList.add('used');
+                    found = true;
+                }
+            });
+
+            if (!found) return;
+
+            sentenceSlots[slotIndex] = word;
+            updateSentenceBuilder();
+        }
+
+        function updateSentenceBuilder() {
+            const builder = document.getElementById('sentenceBuilder');
+            const slots = builder.querySelectorAll('.word-token');
+            slots.forEach((slot, i) => {
+                if (sentenceSlots[i]) {
+                    slot.textContent = sentenceSlots[i];
+                    slot.className = 'word-token placed';
+                } else {
+                    slot.textContent = '___';
+                    slot.className = 'word-token empty';
+                }
+            });
+        }
+
+        function checkSentence() {
+            if (gameState.isAnswered) return;
+            const correct = gameState.currentQuestion.correct;
+            const userSentence = sentenceSlots.join(' ');
+
+            if (userSentence === correct) {
+                gameState.isAnswered = true;
+                clearInterval(gameState.timerInterval);
+                addScore();
+                showToast('✅ جمله درست!', 'success');
+                setTimeout(() => {
+                    gameState.questionIndex++;
+                    showQuestion();
+                }, 1000);
+            } else {
+                showToast('❌ ترتیب اشتباه! دوباره تلاش کن', 'error');
+            }
+        }
+
+        // ===== ADD SCORE =====
+        function addScore() {
+            const bonus = Math.max(0, Math.floor(gameState.timer / 5));
+            const points = gameState.scorePerQuestion + bonus;
+            gameState.score += points;
+            gameState.gold += gameState.goldPerQuestion;
+
+            document.getElementById('scoreDisplay').textContent = gameState.score;
+            document.getElementById('goldDisplay').textContent = gameState.gold;
+            updateGold();
+        }
+
+        // ===== USE GOLD HELP =====
+        function useGoldHelp() {
+            if (gameState.usedGoldHelp || gameState.isAnswered) return;
+            if (gameState.gold < 50) {
+                showToast('❌ طلا کافی نیست! (نیاز ۵۰ طلا)', 'error');
+                return;
+            }
+
+            gameState.gold -= 50;
+            gameState.usedGoldHelp = true;
+            document.getElementById('goldDisplay').textContent = gameState.gold;
+            updateGold();
+
+            if (gameState.type === 'spelling') {
+                const btns = document.querySelectorAll('.option-btn');
+                btns.forEach((btn, i) => {
+                    if (gameState.currentQuestion.options[i] === gameState.currentQuestion.options[0]) {
+                        btn.style.borderColor = '#ffd700';
+                        btn.style.background = 'rgba(255,215,0,0.1)';
+                    }
+                });
+            } else if (gameState.type === 'scramble') {
+                document.getElementById('scrambleInput').placeholder = '🔑 راهنما: کلمه با ' + gameState.currentQuestion
+                    .english[0] + ' شروع میشه';
+            }
+
+            showToast('🆘 کمک فعال شد!', 'success');
+        }
+
+        // ===== USE GOLD SKIP =====
+        function useGoldSkip() {
+            if (gameState.usedGoldSkip || gameState.isAnswered) return;
+            if (gameState.gold < 100) {
+                showToast('❌ طلا کافی نیست! (نیاز ۱۰۰ طلا)', 'error');
+                return;
+            }
+
+            gameState.gold -= 100;
+            gameState.usedGoldSkip = true;
+            document.getElementById('goldDisplay').textContent = gameState.gold;
+            updateGold();
+
+            clearInterval(gameState.timerInterval);
+            gameState.isAnswered = true;
+            document.querySelectorAll('.action-btn').forEach(b => b.disabled = true);
+
+            showToast('⏭️ مرحله رد شد!', 'success');
+            setTimeout(() => {
+                gameState.questionIndex++;
+                showQuestion();
+            }, 800);
+        }
+
+        // ===== END GAME =====
+        function endGame(completed) {
+            clearInterval(gameState.timerInterval);
+
+            const overlay = document.getElementById('resultOverlay');
+            const icon = document.getElementById('resultIcon');
+            const title = document.getElementById('resultTitle');
+            const subtitle = document.getElementById('resultSubtitle');
+            const score = document.getElementById('resultScore');
+            const gold = document.getElementById('resultGold');
+
+            if (completed) {
+                icon.textContent = '🎉';
+                title.textContent = 'مرحله کامل شد!';
+                title.className = 'title success';
+                subtitle.textContent = 'تبریک! مرحله رو با موفقیت گذروندی';
+                gameState.level++;
+                localStorage.setItem('gameLevel', gameState.level);
+            } else {
+                icon.textContent = '😢';
+                title.textContent = 'زمان تموم شد!';
+                title.className = 'title fail';
+                subtitle.textContent = 'دفعه بعد حتماً موفق میشی';
+            }
+
+            score.textContent = gameState.score;
+            gold.textContent = gameState.gold;
+            overlay.classList.add('show');
+        }
+
+        function nextLevel() {
+            closeResult();
+            startGame();
+        }
+
+        function closeResult() {
+            document.getElementById('resultOverlay').classList.remove('show');
+            window.location.href = 'index.html';
+        }
+
+        // ===== TOAST =====
+        function showToast(message, type = 'success') {
+            const existing = document.querySelector('.toast-custom');
+            if (existing) existing.remove();
+
+            const toast = document.createElement('div');
+            toast.className = 'toast-custom';
+            toast.textContent = message;
+            toast.style.cssText = `
+                        position:fixed;top:80px;left:50%;transform:translateX(-50%);
+                        padding:12px 30px;border-radius:15px;
+                        background:rgba(0,0,0,0.9);backdrop-filter:blur(10px);
+                        border:1px solid ${type === 'success' ? 'rgba(0,212,255,0.3)' : 'rgba(255,68,68,0.3)'};
+                        color:#fff;font-family:'Vazirmatn',sans-serif;
+                        z-index:2000;font-size:14px;
+                        animation:slideUp 0.3s ease-out;
+                        box-shadow:0 10px 40px rgba(0,0,0,0.5);
+                        text-align:center;
+                    `;
+            document.body.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(-50%) translateY(-20px)';
+                toast.style.transition = 'all 0.3s';
+                setTimeout(() => toast.remove(), 300);
+            }, 2000);
+        }
+
+        // ===== INIT =====
+        loadUser();
+        startGame();
+
+        // Reset sentence slots
+        sentenceSlots = [];
+    </script>
+
+</body>
+</html>

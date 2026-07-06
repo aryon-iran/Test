@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جدول مشاهیر | ENGLISH TIME</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;700;900&display=swap');
+
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+            color: #fff;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid rgba(255, 215, 0, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header .back-btn {
+            color: rgba(255, 255, 255, 0.5);
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .header .back-btn:hover {
+            color: #ffd700;
+        }
+
+        .header .logo {
+            font-size: 22px;
+            font-weight: 900;
+            background: linear-gradient(45deg, #ffd700, #ff6b00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* ===== CONTAINER ===== */
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        /* ===== HERO ===== */
+        .hero-section {
+            text-align: center;
+            padding: 30px 20px;
+            margin-bottom: 20px;
+        }
+
+        .hero-section h1 {
+            font-size: 38px;
+            font-weight: 900;
+            background: linear-gradient(45deg, #ffd700, #ff6b00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-section p {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 16px;
+        }
+
+        /* ===== CELEBRITY CARD ===== */
+        .celebrity-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .celebrity-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 25px;
+            padding: 25px 20px;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .celebrity-card::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.05) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .celebrity-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255, 215, 0, 0.3);
+            box-shadow: 0 20px 60px rgba(255, 215, 0, 0.1);
+        }
+
+        .celebrity-card:hover::before {
+            opacity: 1;
+        }
+
+        .celebrity-card .image {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ffd700, #ff6b00);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 35px;
+            margin: 0 auto 12px;
+        }
+
+        .celebrity-card .name {
+            font-size: 18px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .celebrity-card .title {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.4);
+            margin: 3px 0 8px;
+        }
+
+        .celebrity-card .description {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.6);
+            line-height: 1.8;
+        }
+
+        .celebrity-card .badge {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 4px 15px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            background: rgba(255, 215, 0, 0.15);
+            color: #ffd700;
+        }
+
+        .celebrity-card .badge.unlocked {
+            background: rgba(0, 212, 255, 0.15);
+            color: #00d4ff;
+        }
+
+        /* ===== MODAL ===== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal-box {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            padding: 40px 35px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        @keyframes popIn {
+            0% {
+                transform: scale(0.9);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .modal-box .avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ffd700, #ff6b00);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 45px;
+            margin: 0 auto 15px;
+        }
+
+        .modal-box .name {
+            font-size: 24px;
+            font-weight: 900;
+            color: #fff;
+        }
+
+        .modal-box .title {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 14px;
+            margin: 5px 0 15px;
+        }
+
+        .modal-box .bio {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 15px;
+            line-height: 2;
+            margin: 15px 0;
+            text-align: right;
+        }
+
+        .modal-box .facts {
+            text-align: right;
+            margin: 15px 0;
+        }
+
+        .modal-box .facts li {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 13px;
+            padding: 5px 0;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .modal-box .facts li::before {
+            content: "✨";
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .modal-actions button {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 12px;
+            font-family: 'Vazirmatn', sans-serif;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+            flex: 1;
+        }
+
+        .modal-actions .btn-close {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .modal-actions .btn-close:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* ===== TOAST ===== */
+        .toast-custom {
+            position: fixed;
+            top: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 12px 30px;
+            border-radius: 15px;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            color: #fff;
+            font-family: 'Vazirmatn', sans-serif;
+            z-index: 2000;
+            font-size: 14px;
+            animation: slideUp 0.3s ease-out;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            text-align: center;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .header {
+                padding: 12px 15px;
+            }
+
+            .header .logo {
+                font-size: 18px;
+            }
+
+            .hero-section h1 {
+                font-size: 28px;
+            }
+
+            .celebrity-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 15px;
+            }
+
+            .celebrity-card {
+                padding: 18px 15px;
+            }
+
+            .celebrity-card .image {
+                width: 60px;
+                height: 60px;
+                font-size: 28px;
+            }
+
+            .modal-box {
+                padding: 25px 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .celebrity-grid {
+                grid-template-columns: 1fr;
+                max-width: 350px;
+                margin: 0 auto;
+            }
+
+            .hero-section h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+        <a href="index.html" class="back-btn">← بازگشت</a>
+        <span class="logo">🌟 جدول مشاهیر</span>
+    </header>
+
+    <!-- ===== MAIN ===== -->
+    <div class="container">
+
+        <!-- Hero -->
+        <section class="hero-section">
+            <h1>🌟 مشاهیر جهان</h1>
+            <p>با مشاهیر بزرگ تاریخ آشنا شو و اطلاعاتت رو افزایش بده</p>
+        </section>
+
+        <!-- Celebrity Grid -->
+        <div class="celebrity-grid" id="celebrityGrid">
+            <!-- Dynamic from JSON Bin -->
+        </div>
+
+    </div>
+
+    <!-- ===== MODAL ===== -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-box">
+            <div class="avatar" id="modalAvatar">👤</div>
+            <div class="name" id="modalName">نام</div>
+            <div class="title" id="modalTitle">عنوان</div>
+            <div class="bio" id="modalBio">بیوگرافی</div>
+            <ul class="facts" id="modalFacts"></ul>
+            <div class="modal-actions">
+                <button class="btn-close" onclick="closeModal()">بستن</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===== DATA =====
+        const celebrities = [
+            {
+                id: 1,
+                name: 'آلبرت انیشتین',
+                title: 'فیزیکدان',
+                emoji: '🧠',
+                description: 'نظریه نسبیت و یکی از بزرگترین دانشمندان تاریخ',
+                bio: 'آلبرت انیشتین (۱۸۷۹-۱۹۵۵) فیزیکدان نظری آلمانی‌تبار بود که با ارائه نظریه نسبیت، انقلابی در فیزیک ایجاد کرد. او جایزه نوبل فیزیک را در سال ۱۹۲۱ دریافت کرد.',
+                facts: [
+                    'جایزه نوبل فیزیک ۱۹۲۱',
+                    'نظریه نسبیت خاص و عام',
+                    'معادله معروف E=mc²'
+                ]
+            },
+            {
+                id: 2,
+                name: 'ماری کوری',
+                title: 'شیمیدان و فیزیکدان',
+                emoji: '⚗️',
+                description: 'اولین زن برنده جایزه نوبل و کاشف رادیوم',
+                bio: 'ماری کوری (۱۸۶۷-۱۹۳۴) دانشمند لهستانی‌تبار بود که در زمینه رادیواکتیویته تحقیق کرد. او اولین زنی است که موفق به دریافت جایزه نوبل شد و تنها فردی است که در دو رشته مختلف نوبل گرفته است.',
+                facts: [
+                    'جایزه نوبل فیزیک ۱۹۰۳',
+                    'جایزه نوبل شیمی ۱۹۱۱',
+                    'کاشف عناصر رادیوم و پولونیوم'
+                ]
+            },
+            {
+                id: 3,
+                name: 'نیکولا تسلا',
+                title: 'مخترع و مهندس',
+                emoji: '⚡',
+                description: 'پدر جریان متناوب و یکی از بزرگترین مخترعان تاریخ',
+                bio: 'نیکولا تسلا (۱۸۵۶-۱۹۴۳) مخترع، مهندس برق و فیزیکدان صرب‌تبار بود. او به خاطر اختراعاتش در زمینه جریان متناوب و موتورهای الکتریکی شهرت دارد.',
+                facts: [
+                    'سیستم جریان متناوب (AC)',
+                    'موتور القایی',
+                    'بیش از ۳۰۰ اختراع ثبت شده'
+                ]
+            },
+            {
+                id: 4,
+                name: 'لئوناردو داوینچی',
+                title: 'هنرمند و دانشمند',
+                emoji: '🎨',
+                description: 'نابغه رنسانس و خالق مونالیزا',
+                bio: 'لئوناردو داوینچی (۱۴۵۲-۱۵۱۹) هنرمند، دانشمند، مخترع و مهندس ایتالیایی دوران رنسانس بود. او را یکی از نابغه‌های بزرگ تاریخ می‌دانند.',
+                facts: [
+                    'نقاشی مونالیزا',
+                    'طراحی ماشین‌های پرنده',
+                    'تشریح بدن انسان'
+                ]
+            },
+            {
+                id: 5,
+                name: 'ایزاک نیوتن',
+                title: 'فیزیکدان و ریاضیدان',
+                emoji: '🍎',
+                description: 'قوانین حرکت و گرانش جهانی',
+                bio: 'ایزاک نیوتن (۱۶۴۲-۱۷۲۷) فیزیکدان، ریاضیدان، اخترشناس و فیلسوف انگلیسی بود. او قوانین حرکت و گرانش جهانی را تدوین کرد و یکی از مهمترین دانشمندان تاریخ محسوب می‌شود.',
+                facts: [
+                    'قوانین سه‌گانه حرکت',
+                    'قانون گرانش جهانی',
+                    'حساب دیفرانسیل و انتگرال'
+                ]
+            },
+            {
+                id: 6,
+                name: 'چارلز داروین',
+                title: 'زیست‌شناس',
+                emoji: '🧬',
+                description: 'نظریه تکامل و انتخاب طبیعی',
+                bio: 'چارلز داروین (۱۸۰۹-۱۸۸۲) طبیعت‌شناس و زیست‌شناس انگلیسی بود که نظریه تکامل از طریق انتخاب طبیعی را ارائه داد. کتاب "منشأ انواع" او انقلابی در علم زیست‌شناسی ایجاد کرد.',
+                facts: [
+                    'نظریه تکامل',
+                    'انتخاب طبیعی',
+                    'کتاب منشأ انواع'
+                ]
+            }
+        ];
+
+        // ===== RENDER =====
+        function renderCelebrities() {
+            const grid = document.getElementById('celebrityGrid');
+
+            grid.innerHTML = celebrities.map(celeb => `
+                        <div class="celebrity-card" onclick="showCelebrity(${celeb.id})">
+                            <div class="image">${celeb.emoji}</div>
+                            <div class="name">${celeb.name}</div>
+                            <div class="title">${celeb.title}</div>
+                            <div class="description">${celeb.description}</div>
+                            <span class="badge">🔍 مشاهده</span>
+                        </div>
+                    `).join('');
+        }
+
+        // ===== SHOW CELEBRITY =====
+        function showCelebrity(id) {
+            const celeb = celebrities.find(c => c.id === id);
+            if (!celeb) return;
+
+            document.getElementById('modalAvatar').textContent = celeb.emoji;
+            document.getElementById('modalName').textContent = celeb.name;
+            document.getElementById('modalTitle').textContent = celeb.title;
+            document.getElementById('modalBio').textContent = celeb.bio;
+
+            const factsList = document.getElementById('modalFacts');
+            factsList.innerHTML = celeb.facts.map(f => `<li>${f}</li>`).join('');
+
+            document.getElementById('modalOverlay').classList.add('show');
+        }
+
+        // ===== CLOSE MODAL =====
+        function closeModal() {
+            document.getElementById('modalOverlay').classList.remove('show');
+        }
+
+        // ===== TOAST =====
+        function showToast(message) {
+            const existing = document.querySelector('.toast-custom');
+            if (existing) existing.remove();
+
+            const toast = document.createElement('div');
+            toast.className = 'toast-custom';
+            toast.textContent = message;
+            document.body.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(-50%) translateY(-20px)';
+                toast.style.transition = 'all 0.3s';
+                setTimeout(() => toast.remove(), 300);
+            }, 2500);
+        }
+
+        // ===== INIT =====
+        renderCelebrities();
+
+        // Close modal on overlay click
+        document.getElementById('modalOverlay').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+    </script>
+
+</body>
+</html>

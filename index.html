@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ENGLISH TIME</title>
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;700;900&display=swap');
+
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+            min-height: 100vh;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* ===== ANIMATED BACKGROUND ===== */
+        .bg-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #ffd700;
+            border-radius: 50%;
+            animation: floatUp linear infinite;
+            opacity: 0.3;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.3;
+            }
+            90% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(-10vh) scale(1);
+                opacity: 0;
+            }
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            position: relative;
+            z-index: 10;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 900;
+            background: linear-gradient(45deg, #ffd700, #ff6b00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+        }
+
+        .logo span {
+            font-size: 14px;
+            font-weight: 400;
+            -webkit-text-fill-color: #fff;
+            background: none;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: rgba(255, 215, 0, 0.1);
+            padding: 8px 20px;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+
+        .gold-display {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #ffd700;
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .gold-display::before {
+            content: "🪙";
+            font-size: 22px;
+        }
+
+        .user-name {
+            color: #fff;
+            font-size: 14px;
+            border-right: 1px solid rgba(255, 255, 255, 0.2);
+            padding-right: 15px;
+        }
+
+        .btn-logout {
+            background: rgba(255, 0, 0, 0.2);
+            border: 1px solid rgba(255, 0, 0, 0.3);
+            color: #ff6b6b;
+            padding: 5px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s;
+        }
+
+        .btn-logout:hover {
+            background: rgba(255, 0, 0, 0.3);
+        }
+
+        /* ===== MAIN CONTAINER ===== */
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* ===== WELCOME SECTION ===== */
+        .welcome-section {
+            text-align: center;
+            padding: 40px 20px;
+            margin-bottom: 40px;
+        }
+
+        .welcome-section h1 {
+            font-size: 48px;
+            font-weight: 900;
+            background: linear-gradient(45deg, #ffd700, #ff6b00, #ffd700);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 3s ease-in-out infinite;
+            margin-bottom: 10px;
+        }
+
+        @keyframes shimmer {
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        .welcome-section p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 18px;
+        }
+
+        /* ===== GAME CARDS ===== */
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .game-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .game-card::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .game-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: rgba(255, 215, 0, 0.4);
+            box-shadow: 0 20px 60px rgba(255, 215, 0, 0.15);
+        }
+
+        .game-card:hover::before {
+            opacity: 1;
+        }
+
+        .game-card .icon {
+            font-size: 50px;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .game-card h3 {
+            font-size: 20px;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+
+        .game-card p {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .game-card .badge {
+            display: inline-block;
+            background: rgba(255, 215, 0, 0.2);
+            color: #ffd700;
+            padding: 3px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-top: 10px;
+        }
+
+        .card-locked {
+            opacity: 0.5;
+            cursor: not-allowed;
+            filter: grayscale(0.5);
+        }
+
+        .card-locked:hover {
+            transform: none !important;
+            border-color: rgba(255, 255, 255, 0.1) !important;
+            box-shadow: none !important;
+        }
+
+        /* ===== GOLD USAGE ===== */
+        .gold-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 40px;
+        }
+
+        .gold-action-btn {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 15px;
+            padding: 15px;
+            color: #fff;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .gold-action-btn:hover {
+            background: rgba(255, 215, 0, 0.2);
+            transform: scale(1.05);
+        }
+
+        .gold-action-btn .cost {
+            color: #ffd700;
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        /* ===== BANNER SECTION ===== */
+        .banner-section {
+            margin-top: 40px;
+            border-radius: 20px;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .banner-section img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        /* ===== BLOG SECTION ===== */
+        .blog-section {
+            margin-top: 40px;
+        }
+
+        .blog-section h2 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #ffd700;
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .blog-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s;
+        }
+
+        .blog-card:hover {
+            border-color: rgba(255, 215, 0, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .blog-card h4 {
+            color: #fff;
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .blog-card p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .blog-card .date {
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 12px;
+            margin-top: 10px;
+            display: block;
+        }
+
+        /* ===== CREATOR ===== */
+        .creator-section {
+            margin-top: 50px;
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .creator-section p {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 14px;
+        }
+
+        .creator-section strong {
+            color: #ffd700;
+            font-size: 16px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 10px;
+                padding: 15px 20px;
+            }
+
+            .user-info {
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .welcome-section h1 {
+                font-size: 28px;
+            }
+
+            .game-grid {
+                grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+                gap: 15px;
+            }
+
+            .game-card {
+                padding: 20px 15px;
+            }
+
+            .game-card .icon {
+                font-size: 35px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .gold-actions {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== PARTICLES BACKGROUND ===== -->
+    <div class="bg-particles" id="particles"></div>
+
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+        <div class="logo">
+            ENGLISH TIME
+            <span>| آموزش زبان</span>
+        </div>
+        <div class="user-info" id="userInfo">
+            <div class="gold-display" id="goldDisplay">۰</div>
+            <span class="user-name" id="userName">کاربر مهمان</span>
+            <button class="btn-logout" onclick="logout()" id="logoutBtn" style="display:none;">خروج</button>
+            <button class="btn-logout" onclick="location.href='login.html'" id="loginBtn" style="background:rgba(255,215,0,0.2);border-color:rgba(255,215,0,0.3);color:#ffd700;">ورود</button>
+        </div>
+    </header>
+
+    <!-- ===== MAIN ===== -->
+    <main class="container">
+
+        <!-- Welcome -->
+        <section class="welcome-section">
+            <h1>به ENGLISH TIME خوش آمدید!</h1>
+            <p>با بازی زبان انگلیسی رو به روشی جدید و جذاب یاد بگیر</p>
+        </section>
+
+        <!-- Game Cards -->
+        <section class="game-grid">
+
+            <div class="game-card" onclick="startGame('scramble')">
+                <span class="icon">🔀</span>
+                <h3>ترکیب حروف</h3>
+                <p>حروف به هم ریخته رو مرتب کن</p>
+                <span class="badge">مرحله ۱</span>
+            </div>
+
+            <div class="game-card" onclick="startGame('spelling')">
+                <span class="icon">✏️</span>
+                <h3>املای صحیح</h3>
+                <p>کلمه درست رو از بین ۴ گزینه پیدا کن</p>
+                <span class="badge">مرحله ۲</span>
+            </div>
+
+            <div class="game-card" onclick="startGame('sentence')">
+                <span class="icon">🧩</span>
+                <h3>جمله‌سازی</h3>
+                <p>کلمات رو به ترتیب درست بچین</p>
+                <span class="badge">مرحله ۳</span>
+            </div>
+
+            <div class="game-card" onclick="location.href='celebrity.html'">
+                <span class="icon">🌟</span>
+                <h3>جدول مشاهیر</h3>
+                <p>مشاهیر معروف رو بشناس</p>
+                <span class="badge">ویژه</span>
+            </div>
+
+            <div class="game-card" onclick="location.href='shop.html'">
+                <span class="icon">🪙</span>
+                <h3>خرید طلا</h3>
+                <p>طلا بخر و از امکانات ویژه استفاده کن</p>
+                <span class="badge">💰 فروشگاه</span>
+            </div>
+
+            <div class="game-card" onclick="location.href='profile.html'">
+                <span class="icon">👤</span>
+                <h3>پروفایل من</h3>
+                <p>مشاهده پیشرفت و امتیازات</p>
+                <span class="badge">📊 آمار</span>
+            </div>
+
+        </section>
+
+        <!-- Gold Actions -->
+        <section class="gold-actions">
+            <div class="gold-action-btn" onclick="useGold('help')">
+                <span>🆘</span>
+                <p>درخواست کمک</p>
+                <span class="cost">۵۰ طلا</span>
+            </div>
+            <div class="gold-action-btn" onclick="useGold('skip')">
+                <span>⏭️</span>
+                <p>رد کردن مرحله</p>
+                <span class="cost">۱۰۰ طلا</span>
+            </div>
+            <div class="gold-action-btn" onclick="location.href='shop.html'">
+                <span>➕</span>
+                <p>افزایش طلا</p>
+                <span class="cost">خرید بسته</span>
+            </div>
+        </section>
+
+        <!-- Banner -->
+        <section class="banner-section" id="bannerSection">
+            <img src="https://via.placeholder.com/1200x200/1a1a2e/ffd700?text=ENGLISH+TIME+BANNER" alt="Banner" id="bannerImage">
+        </section>
+
+        <!-- Blog -->
+        <section class="blog-section">
+            <h2>📝 وبلاگ آموزشی</h2>
+            <div class="blog-grid" id="blogGrid">
+                <!-- Loaded from JSON Bin -->
+            </div>
+        </section>
+
+        <!-- Creator -->
+        <section class="creator-section">
+            <p>ساخته شده با ❤️ توسط <strong>Arian Abbasnezhad</strong></p>
+            <p style="font-size:12px; margin-top:5px;">© 2026 ENGLISH TIME - تمامی حقوق محفوظ است</p>
+        </section>
+
+    </main>
+
+    <script>
+        // ===== PARTICLES =====
+        (function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDuration = (10 + Math.random() * 20) + 's';
+                particle.style.animationDelay = (Math.random() * 10) + 's';
+                particle.style.width = (2 + Math.random() * 4) + 'px';
+                particle.style.height = particle.style.width;
+                container.appendChild(particle);
+            }
+        })();
+
+        // ===== USER STATE =====
+        let currentUser = null;
+        let userGold = 0;
+
+        // ===== LOAD USER FROM JSON BIN =====
+        async function loadUser() {
+            const userId = localStorage.getItem('userId');
+            if (!userId) {
+                document.getElementById('userName').textContent = 'کاربر مهمان';
+                document.getElementById('loginBtn').style.display = 'block';
+                document.getElementById('logoutBtn').style.display = 'none';
+                return;
+            }
+
+            try {
+                // Replace with your JSON Bin URL
+                const response = await fetch('YOUR_JSON_BIN_URL/users');
+                const data = await response.json();
+                const user = data.find(u => u.id == userId);
+                if (user) {
+                    currentUser = user;
+                    userGold = user.gold || 0;
+                    document.getElementById('userName').textContent = user.name;
+                    document.getElementById('goldDisplay').textContent = userGold.toLocaleString();
+                    document.getElementById('loginBtn').style.display = 'none';
+                    document.getElementById('logoutBtn').style.display = 'block';
+                }
+            } catch (error) {
+                console.error('Error loading user:', error);
+            }
+        }
+
+        // ===== LOGOUT =====
+        function logout() {
+            localStorage.removeItem('userId');
+            location.reload();
+        }
+
+        // ===== START GAME =====
+        function startGame(type) {
+            if (!currentUser) {
+                if (confirm('برای بازی باید وارد شوید! می‌خواهید وارد شوید؟')) {
+                    location.href = 'login.html';
+                }
+                return;
+            }
+            localStorage.setItem('gameType', type);
+            location.href = 'game.html';
+        }
+
+        // ===== USE GOLD =====
+        function useGold(action) {
+            if (!currentUser) {
+                alert('لطفاً ابتدا وارد شوید!');
+                location.href = 'login.html';
+                return;
+            }
+
+            const costs = { help: 50, skip: 100 };
+            const cost = costs[action];
+            if (userGold < cost) {
+                alert(`طلا کافی نیست! نیاز به ${cost} طلا دارید.`);
+                return;
+            }
+
+            if (confirm(`آیا مطمئن هستید که ${cost} طلا خرج شود؟`)) {
+                userGold -= cost;
+                document.getElementById('goldDisplay').textContent = userGold.toLocaleString();
+                // Update in JSON Bin
+                updateUserGold(userGold);
+                alert('✅ عملیات با موفقیت انجام شد!');
+            }
+        }
+
+        // ===== UPDATE GOLD =====
+        async function updateUserGold(newGold) {
+            try {
+                // Replace with your JSON Bin update endpoint
+                await fetch('YOUR_JSON_BIN_URL/users/' + currentUser.id, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ ...currentUser, gold: newGold })
+                });
+            } catch (error) {
+                console.error('Error updating gold:', error);
+            }
+        }
+
+        // ===== LOAD BLOG =====
+        async function loadBlog() {
+            try {
+                const response = await fetch('YOUR_JSON_BIN_URL/blog');
+                const posts = await response.json();
+                const grid = document.getElementById('blogGrid');
+                grid.innerHTML = posts.map(post => `
+                            <div class="blog-card">
+                                <h4>${post.title}</h4>
+                                <p>${post.content.substring(0, 100)}...</p>
+                                <span class="date">${post.date}</span>
+                            </div>
+                        `).join('');
+            } catch (error) {
+                console.error('Error loading blog:', error);
+            }
+        }
+
+        // ===== LOAD BANNER =====
+        async function loadBanner() {
+            try {
+                const response = await fetch('YOUR_JSON_BIN_URL/banners');
+                const banners = await response.json();
+                if (banners.length > 0) {
+                    document.getElementById('bannerImage').src = banners[0].image;
+                }
+            } catch (error) {
+                console.error('Error loading banner:', error);
+            }
+        }
+
+        // ===== INIT =====
+        loadUser();
+        loadBlog();
+        loadBanner();
+    </script>
+
+</body>
+</html>
